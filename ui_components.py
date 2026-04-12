@@ -74,12 +74,18 @@ def inject_custom_css():
 
     /* ══ NAVBAR ══ */
     .navbar {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 14px 28px; background: rgba(7,7,15,0.9);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--forge-border);
-        position: sticky; top: 0; z-index: 100; margin: 0 -3rem;
-        animation: nav-in 0.5s var(--transition) both;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    height: 70px;  /* ✅ ADD THIS */
+    background: rgba(7,7,15,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--forge-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin: 0 -3rem;
     }
     @keyframes nav-in { from{opacity:0;transform:translateY(-10px);} to{opacity:1;transform:translateY(0);} }
     .nav-logo { display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--text-1); }
@@ -95,9 +101,12 @@ def inject_custom_css():
 
     /* ══ HERO ══ */
     .hero-wrap {
-        position:relative; text-align:center;
-        padding: 4rem 2rem 2.5rem; overflow:hidden;
-        margin: 0 -3rem;
+    position:relative;
+    text-align:center;
+    padding: 4rem 2rem 2.5rem;
+    margin-top: 70px;  /* ✅ ADD THIS */
+    overflow:hidden;
+    margin: 0 -3rem;
     }
     .hero-wrap::before {
         content:''; position:absolute; top:-40%; left:-20%; width:140%; height:200%;
