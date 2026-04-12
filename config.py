@@ -11,10 +11,11 @@ load_dotenv()
 # ─────────────────────────────────────────────
 # API KEYS
 # ─────────────────────────────────────────────
-GEMINI_API_KEY  = os.getenv("GEMINI_API_KEY", "")
-CLAUDE_API_KEY  = os.getenv("CLAUDE_API_KEY", "")
-GROQ_API_KEY    = os.getenv("GROQ_API_KEY", "")
-PEXELS_API_KEY  = os.getenv("PEXELS_API_KEY", "")
+GEMINI_API_KEY     = os.getenv("GEMINI_API_KEY", "")
+CLAUDE_API_KEY     = os.getenv("CLAUDE_API_KEY", "")
+GROQ_API_KEY       = os.getenv("GROQ_API_KEY", "")
+PEXELS_API_KEY     = os.getenv("PEXELS_API_KEY", "")
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 
 # ─────────────────────────────────────────────
 # CLAUDE SETTINGS  (Primary research engine)
@@ -23,7 +24,16 @@ CLAUDE_MODEL      = "claude-sonnet-4-20250514"
 CLAUDE_MAX_TOKENS = 4096
 
 # ─────────────────────────────────────────────
-# GEMINI SETTINGS  (Fallback)
+# OPENROUTER SETTINGS  (Fallback #2)
+# ─────────────────────────────────────────────
+OPENROUTER_MODEL = "meta-llama/llama-3.3-70b-instruct"   # Free & fast
+# Other options:
+# "deepseek/deepseek-chat-v3-0324"
+# "google/gemini-2.0-flash-001"
+# "mistralai/mistral-small-3.2-24b-instruct"
+
+# ─────────────────────────────────────────────
+# GEMINI SETTINGS  (Fallback #3)
 # ─────────────────────────────────────────────
 GEMINI_MODEL             = "gemini-2.5-flash"
 GEMINI_MAX_RETRIES       = 1

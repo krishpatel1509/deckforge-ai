@@ -79,7 +79,7 @@ st.set_page_config(
     page_title=APP_TITLE,
     page_icon=APP_ICON,
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 inject_custom_css()
 render_particles()
@@ -126,8 +126,55 @@ for k, v in _defaults.items():
         st.session_state[k] = v
 
 # ─────────────────────────────────────────────
-# SIDEBAR — intentionally removed; hidden via CSS
+# SIDEBAR
 # ─────────────────────────────────────────────
+with st.sidebar:
+    render_sidebar_brand()
+    render_sidebar_pipeline()
+
+    st.markdown('<div class="section-header">Status</div>', unsafe_allow_html=True)
+    if CLAUDE_API_KEY:
+        st.success("Claude AI: Connected (Primary)", icon="✅")
+    else:
+        st.warning("Claude AI: Not set", icon="⚠️")
+    if GEMINI_API_KEY:
+        st.success("Gemini AI: Connected (Fallback)", icon="✅")
+    else:
+        st.info("Gemini AI: Not set (optional)", icon="ℹ️")
+
+    st.markdown('<div class="section-header">Tech Stack</div>', unsafe_allow_html=True)
+    st.markdown(
+        f"""<div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-3);line-height:1.9;">
+        <div><span style="color:var(--ember);">▸</span> Claude AI — primary research</div>
+        <div><span style="color:var(--teal);">▸</span> {GEMINI_MODEL} — fallback</div>
+        <div><span style="color:var(--gold);">▸</span> Pollinations — AI images</div>
+        <div><span style="color:var(--text-2);">▸</span> python-pptx + openpyxl</div>
+        <div><span style="color:var(--teal);">▸</span> 11 languages supported</div>
+        <div><span style="color:var(--ember);">▸</span> Live slide preview</div>
+    </div>""", unsafe_allow_html=True)
+
+    st.markdown('<div class="section-header">Engine</div>', unsafe_allow_html=True)
+    st.markdown(
+        f"""<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-3);line-height:2;">
+        <div>Retries: 3 · Backoff: exponential</div>
+        <div>Cached: {get_cache_size()} · Validation: ON</div>
+        <div>Image fix: v5 topic-locked</div>
+    </div>""", unsafe_allow_html=True)
+
+    if st.session_state.history:
+        st.markdown('<div class="section-header">Recent</div>', unsafe_allow_html=True)
+        for item in reversed(st.session_state.history[-5:]):
+            icon  = "🎯" if item["type"] == "ppt" else "📊"
+            color = "var(--ember)" if item["type"] == "ppt" else "var(--teal)"
+            dur   = f" · {item.get('duration','')}" if item.get('duration') else ""
+            eng   = f" · {item.get('engine','')}" if item.get('engine') else ""
+            lang  = f" · {item.get('language','')}" if item.get('language') else ""
+            st.markdown(
+                f"""<div style="padding:8px 12px;background:var(--forge-surface);border-radius:var(--radius-sm);margin:4px 0;font-size:0.76rem;border:1px solid var(--forge-border);">
+                <span style="color:{color};">{icon}</span>
+                <span style="color:var(--text-2);margin-left:4px;">{item['topic'][:35]}…</span>
+                <br><span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-3);">{item['time']}{eng}{lang}{dur}</span>
+            </div>""", unsafe_allow_html=True)
 
 # ─────────────────────────────────────────────
 # MAIN
@@ -135,7 +182,7 @@ for k, v in _defaults.items():
 render_navbar()
 render_hero()
 mode = render_mode_selector()
-st.markdown("<div style='margin-bottom:1.5rem'></div>", unsafe_allow_html=True)
+st.markdown("---")
 
 # ── Demo examples banner ─────────────────────────────────────────────────
 selected_demo = render_demo_examples()
