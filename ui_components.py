@@ -431,9 +431,7 @@ def render_hero():
     st.markdown(f"""
     <div class="hero-wrap">
         <div class="hero-badge">
-            <div class="badge-dot"></div>
-            Glitch Syndicates · AI Hackathon 2025
-        </div>
+            <div class="badge-dot"></div> Glitch Syndicates </div>
         <h1 class="hero-title">
             <span class="hero-title-line1">Turn any idea into a</span>
             <span class="forge-accent">polished deck</span>
