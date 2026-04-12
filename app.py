@@ -79,7 +79,7 @@ st.set_page_config(
     page_title=APP_TITLE,
     page_icon=APP_ICON,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 inject_custom_css()
 render_particles()
@@ -182,7 +182,7 @@ with st.sidebar:
 render_navbar()
 render_hero()
 mode = render_mode_selector()
-st.markdown("---")
+st.markdown("<div style='margin-bottom:1.5rem'></div>", unsafe_allow_html=True)
 
 # ── Demo examples banner ─────────────────────────────────────────────────
 selected_demo = render_demo_examples()
