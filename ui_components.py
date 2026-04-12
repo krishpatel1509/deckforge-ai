@@ -47,23 +47,26 @@ def inject_custom_css():
     .stApp { background: var(--forge-bg) !important; color: var(--text-1); overflow-x: hidden !important; }
     .stApp > header { display: none !important; }
     section[data-testid="stMain"] { overflow-x: hidden !important; }
+
+    /* layout="wide" fills full viewport.
+       We control side padding ourselves so edge-to-edge elements
+       can use negative margins that are always predictable. */
     .block-container {
         overflow-x: hidden !important;
         padding-top: 0 !important;
-        max-width: min(900px, 100%) !important;
+        padding-left: 3rem !important;
+        padding-right: 3rem !important;
+        max-width: 100% !important;
         width: 100% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
         box-sizing: border-box !important;
     }
-    #MainMenu, footer, .stDeployButton, [data-testid="collapsedControl"] { display: none !important; }
 
-    /* ── Sidebar: fully hidden — users have no need of it ── */
+    /* Sidebar + toggle arrow — fully hidden */
     section[data-testid="stSidebar"],
     [data-testid="collapsedControl"],
-    button[kind="header"],
-    .st-emotion-cache-1gwvy71,   /* sidebar toggle arrow various Streamlit builds */
-    div[data-testid="stSidebarNav"] { display: none !important; width: 0 !important; }
+    div[data-testid="stSidebarNav"] { display: none !important; width: 0 !important; min-width: 0 !important; }
+
+    #MainMenu, footer, .stDeployButton { display: none !important; }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--forge-bg); }
     ::-webkit-scrollbar-thumb { background: #252540; border-radius: 4px; }
@@ -75,7 +78,7 @@ def inject_custom_css():
         padding: 14px 28px; background: rgba(7,7,15,0.9);
         backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--forge-border);
-        position: sticky; top: 0; z-index: 100; margin: 0 -1rem;
+        position: sticky; top: 0; z-index: 100; margin: 0 -3rem;
         animation: nav-in 0.5s var(--transition) both;
     }
     @keyframes nav-in { from{opacity:0;transform:translateY(-10px);} to{opacity:1;transform:translateY(0);} }
@@ -94,7 +97,7 @@ def inject_custom_css():
     .hero-wrap {
         position:relative; text-align:center;
         padding: 4rem 2rem 2.5rem; overflow:hidden;
-        margin: 0 -1rem;
+        margin: 0 -3rem;
     }
     .hero-wrap::before {
         content:''; position:absolute; top:-40%; left:-20%; width:140%; height:200%;
@@ -152,7 +155,7 @@ def inject_custom_css():
         display:flex; justify-content:center; gap:clamp(1.5rem,5vw,4rem);
         flex-wrap:wrap; padding:20px 2rem;
         background:var(--forge-surface); border-top:1px solid var(--forge-border);
-        border-bottom:1px solid var(--forge-border); margin:0 -1rem;
+        border-bottom:1px solid var(--forge-border); margin:0 -3rem;
     }
     .stat-item { text-align:center; }
     .stat-val { font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--text-1);line-height:1; }
@@ -301,48 +304,105 @@ def inject_custom_css():
     .stDownloadButton > button { background: linear-gradient(135deg,var(--teal),#3BBDB5) !important; color: #07070F !important; font-weight: 700 !important; border: none !important; border-radius: var(--radius-sm) !important; }
     div[data-testid="stExpander"] { background: var(--forge-surface) !important; border: 1px solid var(--forge-border) !important; border-radius: var(--radius) !important; }
 
-    /* ══════════ MOBILE ══════════ */
+    /* ══════════ RESPONSIVE BREAKPOINTS ══════════
+
+       The key rule: .block-container padding must always equal
+       the absolute value of navbar/hero/stats-bar negative margins.
+       Change one → change all.
+
+       Desktop  (> 1024px) : padding 3rem  → margin -3rem  ✓ (set above)
+       Tablet   (769–1024) : padding 2rem  → margin -2rem
+       Mobile   (≤ 768px)  : padding 1rem  → margin -1rem
+       Xs phone (≤ 480px)  : padding 0.5rem→ margin -0.5rem
+    ══════════════════════════════════════════════ */
+
+    /* ── Tablet ── */
+    @media (max-width: 1024px) and (min-width: 769px) {
+        .block-container { padding-left: 2rem !important; padding-right: 2rem !important; }
+        .navbar    { margin: 0 -2rem; padding: 12px 22px; }
+        .hero-wrap { margin: 0 -2rem; padding: 3.5rem 2rem 2rem; }
+        .stats-bar { margin: 0 -2rem; }
+    }
+
+    /* ── Mobile ── */
     @media (max-width: 768px) {
-        html, body, .stApp, section[data-testid="stMain"], .block-container { overflow-x: hidden !important; max-width: 100vw !important; }
-        .block-container { padding: 0 0.5rem 2rem !important; max-width: 100% !important; }
+        html, body, .stApp,
+        section[data-testid="stMain"],
+        .block-container {
+            overflow-x: hidden !important;
+            max-width: 100vw !important;
+        }
+        .block-container {
+            padding: 0 1rem 2rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Streamlit columns */
         div[data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 6px !important; }
         div[data-testid="column"] { min-width: 140px !important; flex: 1 1 140px !important; }
-        div[data-testid="stButton"] > button { padding: 10px 14px !important; font-size: 0.82rem !important; width: 100% !important; }
+
+        /* Buttons */
+        div[data-testid="stButton"] > button { padding: 10px 14px !important; font-size: 0.84rem !important; width: 100% !important; }
         .stDownloadButton > button { width: 100% !important; }
-        .navbar { flex-wrap:wrap; gap:6px; padding:10px 14px; margin:0 -1rem; }
-        .nav-links { display:none; }
-        .nav-actions { gap:4px; }
-        .nav-btn { padding:6px 12px; font-size:0.72rem; }
-        .hero-wrap { padding:3rem 1rem 2rem; margin:0 -1rem; }
-        .hero-title { font-size:2rem !important; letter-spacing:-0.5px !important; }
-        .hero-sub { font-size:0.88rem; }
-        .hero-input-glass { flex-wrap:wrap; padding:10px 12px; border-radius:var(--radius); margin:0 0 1rem; }
-        .hero-input-glass input { width:100%; }
-        .hero-features { gap:6px; }
-        .feature-pill { font-size:0.62rem; padding:4px 10px; }
-        .stats-bar { gap:1.2rem; padding:16px 1rem; margin:0 -1rem; }
-        .stat-val { font-size:1.3rem; }
-        .mode-selector { flex-direction:column; gap:10px; }
-        .mode-card { max-width:100% !important; }
-        .example-pills { flex-wrap:wrap; gap:6px; }
-        .tone-row { flex-wrap:wrap; gap:6px; }
-        .theme-grid { grid-template-columns:1fr 1fr !important; }
-        .preview-grid { grid-template-columns:repeat(auto-fill,minmax(140px,1fr)) !important; }
-        .gen-stats { flex-wrap:wrap; gap:10px; justify-content:center; }
-        .ticker-steps { gap:10px; flex-wrap:wrap; }
-        .demo-cards { grid-template-columns:1fr 1fr !important; }
-        .result-banner { flex-direction:column; text-align:center; gap:8px; }
-        .footer-grid { grid-template-columns:1fr !important; gap:16px; text-align:center; }
-        .footer-col a { display:inline-block; margin:0 6px 4px; }
+
+        /* Navbar */
+        .navbar { flex-wrap: wrap; gap: 6px; padding: 10px 16px; margin: 0 -1rem; }
+        .nav-links { display: none; }
+        .nav-actions { gap: 4px; }
+        .nav-btn { padding: 6px 12px; font-size: 0.72rem; }
+
+        /* Hero */
+        .hero-wrap { padding: 2.5rem 1.2rem 1.8rem; margin: 0 -1rem; }
+        .hero-title { font-size: 2rem !important; letter-spacing: -0.5px !important; }
+        .hero-sub { font-size: 0.88rem; }
+        .hero-input-glass {
+            flex-wrap: wrap; padding: 10px 12px;
+            border-radius: var(--radius); margin: 0 0 1rem;
+            width: 100%; box-sizing: border-box;
+        }
+        .hero-input-glass input { width: 100%; }
+        .hero-features { gap: 6px; }
+        .feature-pill { font-size: 0.62rem; padding: 4px 10px; }
+
+        /* Stats */
+        .stats-bar { gap: 1.2rem; padding: 16px 1rem; margin: 0 -1rem; }
+        .stat-val { font-size: 1.3rem; }
+
+        /* Sections */
+        .mode-selector { flex-direction: column; gap: 10px; }
+        .mode-card { max-width: 100% !important; }
+        .example-pills { flex-wrap: wrap; gap: 6px; }
+        .tone-row { flex-wrap: wrap; gap: 6px; }
+        .theme-grid { grid-template-columns: 1fr 1fr !important; }
+        .preview-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; }
+        .gen-stats { flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .ticker-steps { gap: 10px; flex-wrap: wrap; }
+        .demo-cards { grid-template-columns: 1fr 1fr !important; }
+        .result-banner { flex-direction: column; text-align: center; gap: 8px; }
+
+        /* Footer */
+        .footer-grid { grid-template-columns: 1fr !important; gap: 16px; text-align: center; }
+        .footer-col a { display: inline-block; margin: 0 6px 4px; }
     }
+
+    /* ── Small phone ── */
     @media (max-width: 480px) {
-        .block-container { padding:0 0.25rem 2rem !important; }
-        div[data-testid="stHorizontalBlock"] { flex-direction:column !important; }
-        div[data-testid="column"] { min-width:100% !important; flex:1 1 100% !important; }
-        .hero-title { font-size:1.7rem !important; }
-        .hero-sub { font-size:0.8rem; }
-        .demo-cards { grid-template-columns:1fr !important; }
-        .stats-bar { gap:1rem; }
+        .block-container { padding: 0 0.5rem 2rem !important; }
+
+        /* Force single column */
+        div[data-testid="stHorizontalBlock"] { flex-direction: column !important; }
+        div[data-testid="column"] { min-width: 100% !important; flex: 1 1 100% !important; }
+
+        /* Sync margins with 0.5rem padding */
+        .navbar    { margin: 0 -0.5rem; padding: 10px 12px; }
+        .hero-wrap { margin: 0 -0.5rem; padding: 2rem 0.8rem 1.5rem; }
+        .stats-bar { margin: 0 -0.5rem; gap: 0.8rem; padding: 14px 0.8rem; }
+
+        .hero-title { font-size: 1.7rem !important; }
+        .hero-sub { font-size: 0.8rem; }
+        .demo-cards { grid-template-columns: 1fr !important; }
     }
     </style>
     """, unsafe_allow_html=True)
