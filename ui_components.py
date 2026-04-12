@@ -101,12 +101,11 @@ def inject_custom_css():
 
     /* ══ HERO ══ */
     .hero-wrap {
-    position:relative;
-    text-align:center;
+    position: relative;
+    text-align: center;
     padding: 4rem 2rem 2.5rem;
-    margin-top: 70px;  /* ✅ ADD THIS */
-    overflow:hidden;
-    margin: 0 -3rem;
+    margin: 70px -3rem 0;  /* ✅ FIXED (top right bottom left) */
+    overflow: hidden;
     }
     .hero-wrap::before {
         content:''; position:absolute; top:-40%; left:-20%; width:140%; height:200%;
