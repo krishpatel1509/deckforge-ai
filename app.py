@@ -125,7 +125,9 @@ for k, v in _defaults.items():
     if k not in st.session_state:
         st.session_state[k] = v
 
-# Sidebar is intentionally hidden — users don't need it.
+# ─────────────────────────────────────────────
+# SIDEBAR — intentionally removed; hidden via CSS
+# ─────────────────────────────────────────────
 
 # ─────────────────────────────────────────────
 # MAIN
