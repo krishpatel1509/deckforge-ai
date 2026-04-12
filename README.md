@@ -152,4 +152,3 @@ Midnight Ember, Arctic Frost, Neon Circuit, Terracotta Sun, Ocean Depth, Sakura 
 ## 📄 License
 
 MIT License — free to use, modify, and distribute.
-
