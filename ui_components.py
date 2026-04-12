@@ -222,6 +222,39 @@ def inject_custom_css():
     .error-card { background:rgba(255,60,60,0.06);border:1px solid rgba(255,60,60,0.2);border-radius:var(--radius);padding:18px 22px;margin:10px 0;text-align:center; }
     .error-title { font-family:var(--font-display);font-size:1rem;font-weight:600;color:#FF6B6B;margin-bottom:6px; }
     .error-msg { font-family:var(--font-body);font-size:0.82rem;color:var(--text-3);margin-bottom:14px;line-height:1.6; }
+    /* ══════════ MOBILE RESPONSIVE ══════════ */
+    @media (max-width: 768px) {
+        .navbar { flex-wrap:wrap; gap:8px; padding:8px 12px; }
+        .nav-links { display:none; }
+        .nav-actions { gap:4px; }
+        .nav-btn { padding:5px 12px; font-size:0.7rem; }
+        .hero-title { font-size:2rem !important; line-height:1.15; }
+        .hero-sub { font-size:0.85rem; padding:0 0.5rem; }
+        .hero-features { gap:6px; }
+        .feature-pill { font-size:0.6rem; padding:4px 8px; }
+        .mode-grid { grid-template-columns:1fr !important; max-width:100%; }
+        .mode-card { max-width:100% !important; }
+        .theme-grid { grid-template-columns:repeat(2,1fr) !important; }
+        .footer-grid { grid-template-columns:1fr !important; gap:16px; text-align:center; }
+        .status-card { padding:0.7rem 0.8rem; }
+        .result-banner { flex-direction:column; text-align:center; }
+        .help-card { padding:0.8rem 1rem; }
+        .pipeline-step { gap:8px; }
+        .section-header { font-size:0.65rem; }
+        div[data-testid="stButton"] > button[kind="primary"] {
+            padding:10px 16px !important; font-size:0.85rem !important;
+        }
+        .stDownloadButton > button { padding:10px !important; }
+    }
+    @media (max-width: 480px) {
+        .navbar { padding:6px 8px; }
+        .nav-logo span { font-size:0.9rem; }
+        .hero-title { font-size:1.6rem !important; }
+        .hero-sub { font-size:0.78rem; }
+        .hero-features { flex-direction:column; align-items:center; }
+        .theme-grid { grid-template-columns:1fr 1fr !important; gap:6px; }
+        .footer-grid { padding:0 0.5rem; }
+    }
     </style>
     """, unsafe_allow_html=True)
 
