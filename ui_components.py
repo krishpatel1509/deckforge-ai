@@ -42,8 +42,12 @@ def inject_custom_css():
         --transition: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .stApp { background: var(--forge-bg) !important; color: var(--text-1); }
+    /* ══ PREVENT HORIZONTAL SCROLL (global) ══ */
+    html, body { overflow-x: hidden !important; max-width: 100vw !important; }
+    .stApp { background: var(--forge-bg) !important; color: var(--text-1); overflow-x: hidden !important; }
     .stApp > header { background: transparent !important; }
+    section[data-testid="stMain"] { overflow-x: hidden !important; }
+    .block-container { overflow-x: hidden !important; }
     #MainMenu, footer, .stDeployButton { display: none !important; }
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--forge-bg); }
@@ -223,37 +227,115 @@ def inject_custom_css():
     .error-title { font-family:var(--font-display);font-size:1rem;font-weight:600;color:#FF6B6B;margin-bottom:6px; }
     .error-msg { font-family:var(--font-body);font-size:0.82rem;color:var(--text-3);margin-bottom:14px;line-height:1.6; }
     /* ══════════ MOBILE RESPONSIVE ══════════ */
+
+    /* — Streamlit container fixes (apply to all sizes on mobile) — */
     @media (max-width: 768px) {
-        .navbar { flex-wrap:wrap; gap:8px; padding:8px 12px; }
-        .nav-links { display:none; }
-        .nav-actions { gap:4px; }
-        .nav-btn { padding:5px 12px; font-size:0.7rem; }
-        .hero-title { font-size:2rem !important; line-height:1.15; }
-        .hero-sub { font-size:0.85rem; padding:0 0.5rem; }
-        .hero-features { gap:6px; }
-        .feature-pill { font-size:0.6rem; padding:4px 8px; }
-        .mode-grid { grid-template-columns:1fr !important; max-width:100%; }
-        .mode-card { max-width:100% !important; }
-        .theme-grid { grid-template-columns:repeat(2,1fr) !important; }
-        .footer-grid { grid-template-columns:1fr !important; gap:16px; text-align:center; }
-        .status-card { padding:0.7rem 0.8rem; }
-        .result-banner { flex-direction:column; text-align:center; }
-        .help-card { padding:0.8rem 1rem; }
-        .pipeline-step { gap:8px; }
-        .section-header { font-size:0.65rem; }
-        div[data-testid="stButton"] > button[kind="primary"] {
-            padding:10px 16px !important; font-size:0.85rem !important;
+        /* Kill horizontal overflow everywhere */
+        html, body, .stApp,
+        section[data-testid="stMain"],
+        .block-container,
+        div[data-testid="stAppViewContainer"] { overflow-x: hidden !important; max-width: 100vw !important; }
+
+        /* Streamlit block padding: reduce so content doesn't overflow */
+        .block-container { padding: 1rem 0.75rem 2rem !important; }
+
+        /* Streamlit columns: allow wrapping so they don't push viewport */
+        div[data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 6px !important; }
+        div[data-testid="column"] { min-width: 140px !important; flex: 1 1 140px !important; }
+
+        /* Streamlit inputs, text areas, selects — full width */
+        div[data-testid="stTextInput"] input,
+        div[data-testid="stTextArea"] textarea,
+        div[data-testid="stSelectbox"] select { width: 100% !important; box-sizing: border-box !important; }
+
+        /* Buttons — comfortable tap targets */
+        div[data-testid="stButton"] > button {
+            padding: 10px 14px !important; font-size: 0.82rem !important;
+            width: 100% !important; box-sizing: border-box !important;
         }
-        .stDownloadButton > button { padding:10px !important; }
+        .stDownloadButton > button { padding: 10px !important; width: 100% !important; }
+
+        /* Navbar */
+        .navbar { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+        .nav-links { display: none; }
+        .nav-actions { gap: 4px; }
+        .nav-btn { padding: 5px 10px; font-size: 0.7rem; }
+
+        /* Hero */
+        .hero-wrap { padding: 2rem 0.75rem 1.5rem; }
+        .hero-title { font-size: 2rem !important; line-height: 1.15; letter-spacing: -0.5px !important; }
+        .hero-sub { font-size: 0.85rem; padding: 0 0.25rem; max-width: 100%; }
+        .hero-features { gap: 6px; justify-content: center; }
+        .feature-pill { font-size: 0.6rem; padding: 4px 8px; }
+
+        /* Mode selector */
+        .mode-selector { flex-direction: column; gap: 8px; }
+        .mode-card { max-width: 100% !important; }
+
+        /* Example pills — wrap and scroll */
+        .example-pills { flex-wrap: wrap; gap: 6px; }
+        .example-pill { font-size: 0.7rem; padding: 6px 10px; white-space: normal; }
+
+        /* Tone row */
+        .tone-row { flex-wrap: wrap; gap: 6px; }
+        .tone-chip { font-size: 0.7rem; padding: 5px 10px; }
+
+        /* Theme grid */
+        .theme-grid { grid-template-columns: 1fr 1fr !important; }
+
+        /* Preview grid */
+        .preview-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; gap: 8px; }
+
+        /* Gen stats — wrap and centre */
+        .gen-stats { flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .gen-stat-val { font-size: 0.82rem; }
+
+        /* Pipeline / status */
+        .pipeline-step { gap: 8px; }
+        .status-card { padding: 0.7rem 0.8rem; }
+        .result-banner { flex-direction: column; text-align: center; gap: 8px; }
+
+        /* Ticker steps */
+        .ticker-steps { gap: 10px; }
+        .ticker-step { font-size: 0.68rem; }
+
+        /* Demo banner cards */
+        .demo-cards { grid-template-columns: 1fr 1fr !important; }
+
+        /* Help */
+        .help-card { padding: 0.8rem 1rem; }
+        .section-header { font-size: 0.65rem; }
+
+        /* Footer */
+        .footer-grid { grid-template-columns: 1fr !important; gap: 16px; text-align: center; }
+        .footer-col a { display: inline-block; margin: 0 6px 4px; }
     }
+
     @media (max-width: 480px) {
-        .navbar { padding:6px 8px; }
-        .nav-logo span { font-size:0.9rem; }
-        .hero-title { font-size:1.6rem !important; }
-        .hero-sub { font-size:0.78rem; }
-        .hero-features { flex-direction:column; align-items:center; }
-        .theme-grid { grid-template-columns:1fr 1fr !important; gap:6px; }
-        .footer-grid { padding:0 0.5rem; }
+        .block-container { padding: 0.75rem 0.5rem 2rem !important; }
+
+        /* Columns on very small screens: stack to single column */
+        div[data-testid="stHorizontalBlock"] { flex-direction: column !important; }
+        div[data-testid="column"] { min-width: 100% !important; flex: 1 1 100% !important; }
+
+        .navbar { padding: 6px 8px; }
+        .nav-logo span { font-size: 0.88rem; }
+        .nav-btn { padding: 4px 8px; font-size: 0.65rem; }
+
+        .hero-title { font-size: 1.65rem !important; letter-spacing: -0.3px !important; }
+        .hero-sub { font-size: 0.78rem; }
+        .hero-features { flex-direction: column; align-items: center; gap: 5px; }
+        .feature-pill { width: fit-content; }
+
+        .theme-grid { grid-template-columns: 1fr 1fr !important; gap: 6px; }
+        .preview-grid { grid-template-columns: 1fr 1fr !important; }
+        .demo-cards { grid-template-columns: 1fr !important; }
+
+        .footer-grid { padding: 0; }
+        .site-footer { padding: 2rem 0 1.5rem; }
+
+        .ticker-wrap { padding: 12px 14px; }
+        .ticker-steps { flex-direction: column; align-items: center; gap: 6px; }
     }
     </style>
     """, unsafe_allow_html=True)
@@ -321,12 +403,14 @@ def render_example_prompts(prompts: list, key_prefix: str = "ex") -> str | None:
     """
     Render a row of clickable example prompt pills.
     Returns the selected prompt text, or None if nothing was clicked.
+    Uses max 2 columns so it works on mobile without overflow.
     """
     st.markdown('<div class="example-label">✦ Try an example</div>', unsafe_allow_html=True)
-    cols = st.columns(len(prompts))
+    col_count = min(2, len(prompts))          # max 2 cols — safe on mobile
+    cols = st.columns(col_count)
     for i, (icon, text) in enumerate(prompts):
-        with cols[i % len(cols)]:
-            label = f"{icon} {text[:35]}…" if len(text) > 35 else f"{icon} {text}"
+        with cols[i % col_count]:
+            label = f"{icon} {text[:30]}…" if len(text) > 30 else f"{icon} {text}"
             if st.button(label, key=f"{key_prefix}_{i}", use_container_width=True):
                 return text
     return None
@@ -393,9 +477,9 @@ def render_slide_previews(thumbnails: list[bytes], slides_data: list):
         return
 
     st.markdown('<div class="section-header">Slide Preview</div>', unsafe_allow_html=True)
-    cols = st.columns(min(4, len(thumbnails)))
+    cols = st.columns(min(2, len(thumbnails)))   # max 2 — safe on mobile
     for i, thumb in enumerate(thumbnails):
-        with cols[i % len(cols)]:
+        with cols[i % min(2, len(thumbnails))]:
             title = slides_data[i].get("title", f"Slide {i+1}") if i < len(slides_data) else f"Slide {i+1}"
             st.image(thumb, use_container_width=True,
                      caption=f"{i+1}. {title[:40]}")
@@ -618,9 +702,9 @@ def render_demo_examples() -> dict | None:
         <div class="demo-banner-sub">No waiting — click any example to generate it right now</div>
     </div>""", unsafe_allow_html=True)
 
-    cols = st.columns(len(DEMO_EXAMPLES))
+    cols = st.columns(2)          # 2 cols — fits mobile without overflow
     for i, demo in enumerate(DEMO_EXAMPLES):
-        with cols[i]:
+        with cols[i % 2]:
             type_badge = "🎯 PPT" if demo["type"] == "ppt" else "📊 Excel"
             if st.button(
                 f"{demo['icon']}  {demo['name']}",
