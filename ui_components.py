@@ -53,7 +53,7 @@ def inject_custom_css():
        can use negative margins that are always predictable. */
     .block-container {
         overflow-x: hidden !important;
-        padding-top: 0 !important;
+        padding-top: 80px !important;
         padding-left: 3rem !important;
         padding-right: 3rem !important;
         max-width: 100% !important;
@@ -82,8 +82,9 @@ def inject_custom_css():
     background: rgba(7,7,15,0.9);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--forge-border);
-    position: sticky;
+    position: fixed;
     top: 0;
+    width: 100%;
     z-index: 100;
     margin: 0 -3rem;
     }
@@ -104,7 +105,7 @@ def inject_custom_css():
     position: relative;
     text-align: center;
     padding: 4rem 2rem 2.5rem;
-    margin: 70px -3rem 0;  /* ✅ FIXED (top right bottom left) */
+    margin: 0 -3rem;
     overflow: hidden;
     }
     .hero-wrap::before {
